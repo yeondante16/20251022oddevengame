@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="가볍고 빠른 홀짝 맞추기 게임 (GitHub Pages 배포용)" />
+  <title>홀짝 맞추기</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🎲</text></svg>">
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="wrap" role="main">
+    <header class="topbar">
+      <h1>홀짝 맞추기</h1>
+      <button id="btnReset" class="ghost" aria-label="게임 초기화">초기화</button>
+    </header>
+
+    <section class="scoreboard" aria-label="점수판">
+      <div class="score">
+        <span class="label">코인</span>
+        <span id="coins" class="value">100</span>
+      </div>
+      <div class="score">
+        <span class="label">연승</span>
+        <span id="streak" class="value">0</span>
+      </div>
+      <div class="score">
+        <span class="label">최고</span>
+        <span id="high" class="value">100</span>
+      </div>
+    </section>
+
+    <section class="bet" aria-label="베팅">
+      <span class="label">베팅</span>
+      <div class="chips">
+        <button class="chip" data-bet="10">+10</button>
+        <button class="chip" data-bet="20">+20</button>
+        <button class="chip" data-bet="50">+50</button>
+        <button class="chip ghost" id="clearBet">초기화</button>
+      </div>
+      <div class="betbar">
+        <div id="betFill" class="betfill" style="width:0%"></div>
+        <span id="betValue" class="betvalue">0</span>
+      </div>
+    </section>
+
+    <section class="play" aria-labelledby="playTitle">
+      <h2 id="playTitle" class="sr-only">홀짝 선택</h2>
+      <div class="buttons">
+        <button id="btnOdd" class="cta" data-guess="odd" aria-keyshortcuts="H Left">홀 (H/←)</button>
+        <button id="btnEven" class="cta" data-guess="even" aria-keyshortcuts="J Right">짝 (J/→)</button>
+      </div>
+      <p id="hint" class="hint">베팅을 선택하고 <strong>홀</strong> 또는 <strong>짝</strong>을 눌러보세요.</p>
+      <div id="resultCard" class="result" aria-live="polite" aria-atomic="true">
+        <div id="drawn" class="drawn">?</div>
+        <div id="verdict" class="verdict">결과 대기</div>
+      </div>
+    </section>
+
+    <section class="history" aria-label="최근 기록">
+      <ul id="historyList"></ul>
+    </section>
+
+    <footer class="footer">
+      <div class="left">
+        <label class="toggle">
+          <input type="checkbox" id="soundToggle" />
+          <span>효과음</span>
+        </label>
+      </div>
+      <div class="right">
+        <a href="https://pages.github.com/" target="_blank" rel="noopener">GitHub Pages 배포 안내</a>
+      </div>
+    </footer>
+
+    <div id="srLive" class="sr-only" aria-live="polite"></div>
+  </main>
+</body>
+</html>
